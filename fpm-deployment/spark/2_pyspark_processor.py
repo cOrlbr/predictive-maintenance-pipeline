@@ -39,7 +39,7 @@ schema = StructType([
     StructField('Rotational speed [rpm]', DoubleType()),
     StructField('Torque [Nm]', DoubleType()),
     StructField('Tool wear [min]', DoubleType()),
-    StructField('actual_failure', IntegerType())
+    StructField("actual_failure", IntegerType()),
 ])
 
 spark = (
@@ -133,6 +133,7 @@ def score_and_sink_batch(batch_df, batch_id):
         latency_ms = (time.perf_counter() - t0) * 1000.0
 
         output_rows.append({
+            'machine_failure': int(row['actual_failure']) if pd.notna(row.get('actual_failure')) else 0,
             'machine_id': row['machine_id'],
             'event_ts': pd.to_datetime(row['event_ts']),
             'loop_iteration': int(row['loop_iteration']),
