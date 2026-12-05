@@ -153,7 +153,7 @@ def score_and_sink_batch(batch_df, batch_id):
             'prob_normal': float(cal_probs[0]),
             'prob_warning': float(cal_probs[1]),
             'prob_high_risk': float(cal_probs[2]),
-            'inference_latency_ms': float(latency_ms)
+            'inference_latency_ms': float(latency_ms),
         })
 
     out_spark_df = spark.createDataFrame(pd.DataFrame(output_rows))
